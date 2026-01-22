@@ -1,24 +1,48 @@
-#ifndef ARTIFACT_H
-#define ARTIFACT_H
+#include <stdio.h>
+#include <stdlib.h>
+#include "artefakt.h"
+#include "plikio.h"
 
-#define MAX_NAME 100
-#define MAX_TEXT 100
+int main(int argc, char *argv[]) {
+    Artefakt *glowa = NULL;
 
-typedef enum {
-    BEZPIECZNY,
-    NIESTABILNY,
-    ZAKAZANY,
-    KWARANTANNA,
-    W_TRAKCIE_BADAN
-} Status;
+    if (argc > 1) {
+        glowa = wczytajZPliku(argv[1]);
+    }
 
-typedef struct {
-    char nazwa[MAX_NAME];      
-    char pochodzenie[MAX_TEXT];
-    char cywilizacja[MAX_TEXT];
-    int poziom_zagrozenia;    
-    int rok_odkrycia;
-    Status status;
-} Artefakt;
+    int wybor;
 
-#endif
+    do {
+        printf("\n=== GALAKTYCZNE ARCHIWUM ARTEFAKTOW ===\n");
+        printf("1. Dodaj artefakt\n");
+        printf("2. Usun artefakt\n");
+        printf("3. Edytuj artefakt\n");
+        printf("4. Wyswietl wszystkie artefakty\n");
+        printf("5. Wyszukaj artefakty\n");
+        printf("6. Sortuj po nazwie\n");
+        printf("7. Sortuj po poziomie zagrozenia\n");
+        printf("8. Zapisz do pliku\n");
+        printf("0. Wyjscie\n");
+        printf("Wybor: ");
+        scanf("%d", &wybor);
+        getchar();
+
+        switch (wybor) {
+            case 1: glowa = dodajArtefakt(glowa); break;
+            case 2: glowa = usunArtefakt(glowa); break;
+            case 3: edytujArtefakt(glowa); break;
+            case 4: wyswietlArtefakty(glowa); break;
+            case 5: szukajArtefaktow(glowa); break;
+            case 6: glowa = sortujPoNazwie(glowa); break;
+            case 7: glowa = sortujPoZagrozeniu(glowa); break;
+            case 8:
+                if (argc > 1) zapiszDoPliku(argv[1], glowa);
+                else printf("Brak nazwy pliku w argumencie!\n");
+                break;
+        }
+
+    } while (wybor != 0);
+
+    zwolnijPamiec(glowa);
+    return 0;
+}
