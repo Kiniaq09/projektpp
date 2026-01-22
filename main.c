@@ -4,16 +4,16 @@
 #include "plikio.h"
 
 int main(int argc, char *argv[]) {
-    Artefakt *glowa = NULL;
+    Artefakt *head = NULL;
 
     if (argc > 1) {
-        glowa = wczytajZPliku(argv[1]);
+        head = wczytajZPliku(argv[1]);
     }
 
     int wybor;
 
     do {
-        printf("\n=== GALAKTYCZNE ARCHIWUM ARTEFAKTOW ===\n");
+        printf("\nGALAKTYCZNE ARCHIWUM ARTEFAKTOW\n");
         printf("1. Dodaj artefakt\n");
         printf("2. Usun artefakt\n");
         printf("3. Edytuj artefakt\n");
@@ -28,21 +28,21 @@ int main(int argc, char *argv[]) {
         getchar();
 
         switch (wybor) {
-            case 1: glowa = dodajArtefakt(glowa); break;
-            case 2: glowa = usunArtefakt(glowa); break;
-            case 3: edytujArtefakt(glowa); break;
-            case 4: wyswietlArtefakty(glowa); break;
-            case 5: szukajArtefaktow(glowa); break;
-            case 6: glowa = sortujPoNazwie(glowa); break;
-            case 7: glowa = sortujPoZagrozeniu(glowa); break;
+            case 1: head = dodajArtefakt(head); break;
+            case 2: head = usunArtefakt(head); break;
+            case 3: edytujArtefakt(head); break;
+            case 4: wyswietlArtefakty(head); break;
+            case 5: szukajArtefaktow(head); break;
+            case 6: head = sortujPoNazwie(head); break;
+            case 7: head = sortujPoZagrozeniu(head); break;
             case 8:
-                if (argc > 1) zapiszDoPliku(argv[1], glowa);
+                if (argc > 1) zapiszDoPliku(argv[1], head);
                 else printf("Brak nazwy pliku w argumencie!\n");
                 break;
         }
 
     } while (wybor != 0);
 
-    zwolnijPamiec(glowa);
+    zwolnijPamiec(head);
     return 0;
 }
