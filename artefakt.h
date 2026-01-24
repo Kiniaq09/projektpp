@@ -16,6 +16,7 @@ typedef struct Artefakt {
     struct Artefakt *nastepny;
 } Artefakt;
 
+
 Artefakt* dodajArtefakt(Artefakt *glowa);
 Artefakt* usunArtefakt(Artefakt *glowa);
 void edytujArtefakt(Artefakt *glowa);
@@ -24,5 +25,8 @@ void szukajArtefaktow(Artefakt *glowa);
 Artefakt* sortujPoNazwie(Artefakt *glowa);
 Artefakt* sortujPoZagrozeniu(Artefakt *glowa);
 void zwolnijPamiec(Artefakt *glowa);
+
+
+Artefakt* usunWieleArtefaktow(Artefakt *glowa, char *statusDoUsuniecia);
 
 #endif
