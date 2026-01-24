@@ -4,10 +4,10 @@
 #include "plikio.h"
 
 int main(int argc, char *argv[]) {
-    Artefakt *head = NULL;
+    Artefakt *glowa = NULL;
 
     if (argc > 1) {
-        head = wczytajZPliku(argv[1]);
+        glowa = wczytajZPliku(argv[1]);
     }
 
     int wybor;
@@ -25,24 +25,24 @@ int main(int argc, char *argv[]) {
         printf("0. Wyjscie\n");
         printf("Wybor: ");
         scanf("%d", &wybor);
-        getchar();
+        while (getchar() != '\n');
 
         switch (wybor) {
-            case 1: head = dodajArtefakt(head); break;
-            case 2: head = usunArtefakt(head); break;
-            case 3: edytujArtefakt(head); break;
-            case 4: wyswietlArtefakty(head); break;
-            case 5: szukajArtefaktow(head); break;
-            case 6: head = sortujPoNazwie(head); break;
-            case 7: head = sortujPoZagrozeniu(head); break;
+            case 1: glowa = dodajArtefakt(glowa); break;
+            case 2: glowa = usunArtefakt(glowa); break;
+            case 3: edytujArtefakt(glowa); break;
+            case 4: wyswietlArtefakty(glowa); break;
+            case 5: szukajArtefaktow(glowa); break;
+            case 6: glowa = sortujPoNazwie(glowa); break;
+            case 7: glowa = sortujPoZagrozeniu(glowa); break;
             case 8:
-                if (argc > 1) zapiszDoPliku(argv[1], head);
+                if (argc > 1) zapiszDoPliku(argv[1], glowa);
                 else printf("Brak nazwy pliku w argumencie!\n");
                 break;
         }
 
     } while (wybor != 0);
 
-    zwolnijPamiec(head);
+    zwolnijPamiec(glowa);
     return 0;
 }

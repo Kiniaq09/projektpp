@@ -31,15 +31,18 @@ Artefakt* dodajArtefakt(Artefakt *glowa) {
     printf("Cywilizacja: ");
     bezpieczneWejscie(nowy->cywilizacja, DL_CYWILIZACJA);
 
+    int ok;
     do {
         printf("Poziom zagrozenia (0-10): ");
-        scanf("%d", &nowy->poziomZagrozenia);
-        getchar();
-    } while (nowy->poziomZagrozenia < 0 || nowy->poziomZagrozenia > 10);
+        ok = scanf("%d", &nowy->poziomZagrozenia);
+        while (getchar() != '\n');
+    } while (ok != 1 || nowy->poziomZagrozenia < 0 || nowy->poziomZagrozenia > 10);
 
-    printf("Rok odkrycia: ");
-    scanf("%d", &nowy->rokOdkrycia);
-    getchar();
+    do {
+        printf("Rok odkrycia: ");
+        ok = scanf("%d", &nowy->rokOdkrycia);
+        while (getchar() != '\n');
+    } while (ok != 1);
 
     printf("Status: ");
     bezpieczneWejscie(nowy->status, DL_STATUS);
@@ -61,6 +64,7 @@ Artefakt* usunArtefakt(Artefakt *glowa) {
                 printf("Nie mozna usunac: artefakt zbyt niebezpieczny!\n");
                 return glowa;
             }
+
             if (pop) pop->nastepny = akt->nastepny;
             else glowa = akt->nastepny;
 
@@ -89,9 +93,12 @@ void edytujArtefakt(Artefakt *glowa) {
             printf("Nowa cywilizacja: ");
             bezpieczneWejscie(glowa->cywilizacja, DL_CYWILIZACJA);
 
-            printf("Nowy poziom zagrozenia (0-10): ");
-            scanf("%d", &glowa->poziomZagrozenia);
-            getchar();
+            int ok;
+            do {
+                printf("Nowy poziom zagrozenia (0-10): ");
+                ok = scanf("%d", &glowa->poziomZagrozenia);
+                while (getchar() != '\n');
+            } while (ok != 1 || glowa->poziomZagrozenia < 0 || glowa->poziomZagrozenia > 10);
 
             printf("Nowy status: ");
             bezpieczneWejscie(glowa->status, DL_STATUS);
@@ -123,7 +130,7 @@ void szukajArtefaktow(Artefakt *glowa) {
     int wybor;
     printf("1. Szukaj po nazwie\n2. Szukaj po poziomie zagrozenia\nWybor: ");
     scanf("%d", &wybor);
-    getchar();
+    while (getchar() != '\n');
 
     if (wybor == 1) {
         char prefiks[DL_NAZWA];
@@ -137,9 +144,12 @@ void szukajArtefaktow(Artefakt *glowa) {
             glowa = glowa->nastepny;
         }
     } else if (wybor == 2) {
-        int poziom;
-        printf("Podaj poziom zagrozenia: ");
-        scanf("%d", &poziom);
+        int poziom, ok;
+        do {
+            printf("Podaj poziom zagrozenia: ");
+            ok = scanf("%d", &poziom);
+            while (getchar() != '\n');
+        } while (ok != 1);
 
         while (glowa) {
             if (glowa->poziomZagrozenia == poziom) {

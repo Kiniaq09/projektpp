@@ -4,6 +4,6 @@
 #include "artefakt.h"
 
 Artefakt* wczytajZPliku(const char *nazwaPliku);
-void zapiszDoPliku(const char *nazwaPliku, Artefakt *head);
+void zapiszDoPliku(const char *nazwaPliku, Artefakt *glowa);
 
 #endif
